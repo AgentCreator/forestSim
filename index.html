@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="wrapper">
+        <main>
+            <canvas id="canvas" width="1200" height="700"></canvas>
+        </main>
+        <aside>
+            <h1>forest</h1>
+            <br> <br>
+            <label for="algorithm-1">algorithm</label>
+            <select id="algorithm-1">
+              <option value="standard">standard</option>
+              <option value="none">none</option>
+              <option value="loyalStandard">loyal standard</option>
+            </select>
+            <br> <br>
+            <label for="algorithm-2">algorithm</label>
+            <select id="algorithm-2">
+              <option value="standard">standard</option>
+              <option value="none">none</option>
+              <option value="loyalStandard">loyal standard</option>
+            </select>
+            <br>
+            <label for="visionDistance">distance to meet: <i id="r">150</i></label>
+            <input type="range" id="visionDistance" min="50" max="500" value="150">
+            <br>
+            <label for="fastMode">fast mode:</label>
+            <input id="fastMode" type="checkbox">
+            <br>
+            <label for="autoRestart">auto restart:</label>
+            <input id="autoRestart" type="checkbox">
+            <hr>
+            <button id="restart">change start pos</button>
+            <button id="start">start!</button>
+            <div id="data" hidden="hidden">
+                <hr>
+                <p>distance: <b id="dist"></b></p>
+                <p>iteration: <b id="iter"></b></p>
+                <hr>
+                <p>average: <i id="averageIterations"></i></p>
+                <table>
+                    <thead>
+                    <tr>
+                        <td>simulation №</td>
+                        <td>iterations</td>
+                        <td>algorithm</td>
+                    </tr>
+                    </thead>
+                    <tbody id="dataTable">
+                    </tbody>
+                </table>
+            </div>
+        </aside>
+    </div>
+    <script src="src/main.ts" type="module"></script>
+</body>
+</html>

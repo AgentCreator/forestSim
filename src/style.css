@@ -1,0 +1,94 @@
+
+body {
+    margin: 0;
+    padding: 0.5rem;
+    width: 100vw;
+    box-sizing: border-box;
+}
+
+#visionDistance {
+    width: 200px;
+}
+
+.wrapper {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+    gap: 1rem;
+    flex-wrap: wrap;
+    flex-direction: column;
+
+    main, aside {
+        padding: 0.5rem;
+        height: 100%;
+        border: 1px solid black;
+    }
+
+    main {
+        width: 100%;
+    }
+
+    aside {
+        width: 100%;
+    }
+
+}
+
+@media (width >= 1000px) {
+    .wrapper {
+        flex-direction: row;
+        main {
+            flex: 2;
+        }
+        aside {
+            flex: 1;
+        }
+    }
+}
+
+
+canvas {
+    background-color: forestgreen;
+    width: 100%;
+    height: 100%;
+}
+
+table * {
+    border: 1px solid black;
+
+    .hid {
+        opacity: 0;
+        display: inline-block;
+    }
+}
+
+label[for="algorithm-1"] {
+  background: rgb(255, 84, 84);
+  padding: .2rem;
+  border-radius: .2rem;
+}
+
+label[for="algorithm-2"] {
+  background: rgb(84, 149, 255);
+  padding: .2rem;
+  border-radius: .2rem;
+}
+
+#algorithm {
+  display: block;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate3d(0, 0, 0, 0);
+    }
+    to {
+        transform: rotate3d(1, 2, 1, 360deg);
+    }
+}
+
+aside > h1 {
+    display: inline-block;
+    transform-origin: center;
+    animation: spin 10s infinite;
+}
