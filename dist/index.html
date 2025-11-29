@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" href="styles.css">
+  <script type="module" crossorigin>(function(){const e=document.createElement("link").relList;if(e&&e.supports&&e.supports("modulepreload"))return;for(const t of document.querySelectorAll('link[rel="modulepreload"]'))l(t);new MutationObserver(t=>{for(const o of t)if(o.type==="childList")for(const n of o.addedNodes)n.tagName==="LINK"&&n.rel==="modulepreload"&&l(n)}).observe(document,{childList:!0,subtree:!0});function r(t){const o={};return t.integrity&&(o.integrity=t.integrity),t.referrerPolicy&&(o.referrerPolicy=t.referrerPolicy),t.crossOrigin==="use-credentials"?o.credentials="include":t.crossOrigin==="anonymous"?o.credentials="omit":o.credentials="same-origin",o}function l(t){if(t.ep)return;t.ep=!0;const o=r(t);fetch(t.href,o)}})();function v(i,e){return{x:Math.min(Math.max(i.x,10),e.width-10),y:Math.min(Math.max(i.y,10),e.height-10)}}class u{static getAlgorithm(e){return{name:e,algorithm:u[e]}}static*none({pos:e}){let r=e;for(;;)yield r}static*standard({ctx:e,size:r,pos:l}){let t=l;for(yield t;;){const o=r*2,n=Math.random()*2*Math.PI,y=Math.cos(n)*o,x=Math.sin(n)*o,M={x:t.x+y,y:t.y+x};t=v(M,e.canvas),yield t}}static*loyalStandard({ctx:e,size:r,pos:l}){let t=l;for(yield t;;){const o=m(e.canvas),n=Math.atan2(o.y-t.y,o.x-t.x),y=Math.hypot(o.x-t.x,o.y-t.y),x=Math.cos(n)*r*2,M=Math.sin(n)*r*2;for(let b=0;y>b;b+=r*2)yield t={x:t.x+x,y:t.y+M}}}}function m(i){return v({x:Math.floor(Math.random()*i.width),y:Math.floor(Math.random()*i.height)},i)}class A{position;ctx;color;size=15;algorithm;constructor(e,r,l){this.color=r,this.ctx=e.getContext("2d"),this.position=m(e),this.algorithm=l({ctx:this.ctx,size:this.size,pos:this.position})}followAlgorithm(){this.position=this.algorithm.next().value}resetAlgorithm(e){this.algorithm=e({ctx:this.ctx,size:this.size,pos:this.position})}draw(e){this.ctx.beginPath(),this.ctx.fillStyle=e??this.color,this.ctx.arc(this.position.x,this.position.y,this.size,0,2*Math.PI),this.ctx.strokeStyle="black",this.ctx.lineWidth=this.size/3,this.ctx.stroke(),this.ctx.fill(),this.ctx.closePath()}}const d=document.querySelector("#canvas"),S=document.querySelector("#visionDistance"),w=document.querySelector("#fastMode"),I=document.querySelector("#autoRestart"),p=document.querySelector("#restart"),f=document.querySelector("#start"),L=document.querySelector("#dataTable"),k=document.querySelector("#dist"),O=document.querySelector("#iter"),z=document.querySelector("#averageIterations"),E=document.querySelector("#algorithm-1"),B=document.querySelector("#algorithm-2");let c=u.getAlgorithm("standard"),h=u.getAlgorithm("standard");const s=new A(d,"red",c.algorithm),a=new A(d,"blue",h.algorithm);let q=150,P=100,C=!1,g=[];s.draw();a.draw();function D(){d.getContext("2d").clearRect(0,0,d.width,d.height)}p.onclick=()=>{s.position=m(d),a.position=m(d),D(),s.draw(),a.draw(),s.resetAlgorithm(c.algorithm),a.resetAlgorithm(h.algorithm),console.log(a.position,s.position)};S.oninput=i=>{const e=i.target;document.getElementById("r").innerHTML=e.value,q=parseInt(e.value)};w.oninput=i=>{P=i.target.checked?0:100};I.oninput=i=>{C=i.target.checked};function R(){let i=0;const e=setInterval(()=>{i++,O.textContent=i.toString(),s.followAlgorithm(),a.followAlgorithm(),s.draw(),a.draw();const r=s.position.x-a.position.x,l=s.position.y-a.position.y,t=Math.hypot(r,l);if(k.textContent=t.toFixed(3),t<q){L.innerHTML+=`<tr><td>${g.length+1}<div class="hid">;</div></td><td>${i}</td><td>${c.name[0].toUpperCase()}${h.name[0].toUpperCase()}</td></tr>`,g.push(i),z.textContent=(g.reduce((o,n)=>o+n,0)/g.length).toFixed(2),S.disabled=!1,w.disabled=!1,p.disabled=!1,f.disabled=!1,clearInterval(e),C&&(p.click(),f.click());return}},P)}f.onclick=()=>{c=u.getAlgorithm(E.value),h=u.getAlgorithm(B.value),s.resetAlgorithm(c.algorithm),a.resetAlgorithm(h.algorithm),console.log(c,h),S.disabled=!0,w.disabled=!0,f.disabled=!0,p.disabled=!0,console.log(a.position,s.position),document.getElementById("data").hidden=!1,R()};</script>
+  <style rel="stylesheet" crossorigin>body{margin:0;padding:.5rem;width:100vw;box-sizing:border-box}#visionDistance{width:200px}.wrapper{display:flex;width:100%;min-height:100vh;gap:1rem;flex-wrap:wrap;flex-direction:column}.wrapper main,.wrapper aside{padding:.5rem;height:100%;border:1px solid black}.wrapper main{width:100%}.wrapper aside{width:100%}@media(min-width:1000px){.wrapper{flex-direction:row}.wrapper main{flex:2}.wrapper aside{flex:1}}canvas{background-color:#228b22;width:100%;height:100%}table *{border:1px solid black}table * .hid{opacity:0;display:inline-block}label[for=algorithm-1]{background:#ff5454;padding:.2rem;border-radius:.2rem}label[for=algorithm-2]{background:#5495ff;padding:.2rem;border-radius:.2rem}#algorithm{display:block}@keyframes spin{0%{transform:rotate3d(0,0,0,0)}to{transform:rotate3d(1,2,1,360deg)}}aside>h1{display:inline-block;transform-origin:center;animation:spin 10s infinite}</style>
+</head>
+<body>
+    <div class="wrapper">
+        <main>
+            <canvas id="canvas" width="1200" height="700"></canvas>
+        </main>
+        <aside>
+            <h1>forest</h1>
+            <br> <br>
+            <label for="algorithm-1">algorithm</label>
+            <select id="algorithm-1">
+              <option value="standard">standard</option>
+              <option value="none">none</option>
+              <option value="loyalStandard">loyal standard</option>
+            </select>
+            <br> <br>
+            <label for="algorithm-2">algorithm</label>
+            <select id="algorithm-2">
+              <option value="standard">standard</option>
+              <option value="none">none</option>
+              <option value="loyalStandard">loyal standard</option>
+            </select>
+            <br>
+            <label for="visionDistance">distance to meet: <i id="r">150</i></label>
+            <input type="range" id="visionDistance" min="50" max="500" value="150">
+            <br>
+            <label for="fastMode">fast mode:</label>
+            <input id="fastMode" type="checkbox">
+            <br>
+            <label for="autoRestart">auto restart:</label>
+            <input id="autoRestart" type="checkbox">
+            <hr>
+            <button id="restart">change start pos</button>
+            <button id="start">start!</button>
+            <div id="data" hidden="hidden">
+                <hr>
+                <p>distance: <b id="dist"></b></p>
+                <p>iteration: <b id="iter"></b></p>
+                <hr>
+                <p>average: <i id="averageIterations"></i></p>
+                <table>
+                    <thead>
+                    <tr>
+                        <td>simulation №</td>
+                        <td>iterations</td>
+                        <td>algorithm</td>
+                    </tr>
+                    </thead>
+                    <tbody id="dataTable">
+                    </tbody>
+                </table>
+            </div>
+        </aside>
+    </div>
+</body>
+</html>
